@@ -2,7 +2,7 @@
 
 # 🐦 m-kolibri
 
-[![Donate Crypto](https://badgen.net)](#-support-the-project-donationware)
+> 💖 **[Donate Crypto (USDC, USDT, BTC, ETH, SOL, TON)](#-support-the-project-donationware)**
 
 A decentralized Android messenger featuring deep dictionary compression (**"Kolibri-code"**) designed to operate over **LoRa / Meshtastic** mesh networks without the internet, cellular infrastructure, or central servers.
 
