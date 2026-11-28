@@ -1,117 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>m-kolibri — Decentralized LoRa / Meshtastic Messenger</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>m-kolibri — LoRa / Meshtastic Messenger</title>
   <style>
     html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0b0f17; color: #e6edf3; line-height: 1.6; padding-bottom: 60px; }
-    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid #243044; }
-    .logo { font-size: 1.35rem; font-weight: 700; text-decoration: none; color: #e6edf3; }
-    .nav-actions { display: flex; gap: 12px; }
-    .lang-btn { background: #131a26; border: 1px solid #243044; color: #e6edf3; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem; text-decoration: none; }
-    .lang-btn:hover { background: #1a2333; }
-    .hero { text-align: center; padding: 60px 0 44px; }
-    .badge { display: inline-block; background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
-    h1 { font-size: 2.4rem; line-height: 1.2; margin-bottom: 16px; }
-    .hero p { max-width: 680px; margin: 0 auto 28px; color: #8b949e; font-size: 1.08rem; }
-    .cta-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 0.96rem; cursor: pointer; }
-    .btn-primary { background: #3b82f6; color: #fff; }
-    .btn-primary:hover { background: #2563eb; }
-    .btn-secondary { background: #131a26; color: #e6edf3; border: 1px solid #243044; }
-    .btn-secondary:hover { background: #1a2333; }
-    section { margin-top: 52px; }
-    h2 { font-size: 1.55rem; margin-bottom: 20px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
-    .card { background: #131a26; border: 1px solid #243044; border-radius: 14px; padding: 22px; }
-    .card h3 { font-size: 1.08rem; margin-bottom: 8px; color: #fff; }
-    .card p { color: #8b949e; font-size: 0.94rem; }
-    .roadmap-list { display: flex; flex-direction: column; gap: 12px; }
-    .roadmap-item { background: #131a26; border: 1px solid #243044; border-radius: 12px; padding: 15px 18px; display: flex; align-items: center; gap: 12px; }
-    .status-done { color: #10b981; font-weight: 700; }
-    .status-wip { color: #f59e0b; font-weight: 700; }
-    .donate-box { background: #131a26; border: 1px solid #2b3c56; border-radius: 16px; padding: 26px; }
-    .donate-box > p { color: #8b949e; margin-bottom: 20px; }
-    .wallet-list { display: flex; flex-direction: column; gap: 12px; }
-    .wallet-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #0b0f17; border: 1px solid #243044; padding: 12px 16px; border-radius: 10px; flex-wrap: wrap; }
-    .wallet-info { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 0; }
-    .wallet-label { font-size: 0.85rem; font-weight: 600; color: #93c5fd; }
-    .wallet-addr { font-family: monospace; font-size: 0.88rem; color: #e6edf3; word-break: break-all; }
-    .copy-btn { background: #131a26; border: 1px solid #243044; color: #e6edf3; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
-    .copy-btn:hover { background: #1a2333; }
-    .copy-btn.copied { border-color: #10b981; color: #10b981; }
-    footer { margin-top: 60px; padding-top: 22px; border-top: 1px solid #243044; text-align: center; color: #8b949e; font-size: 0.9rem; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0b0f17; color: #e6edf3; line-height: 1.6; padding-bottom: 50px; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #243044; }
+    .logo { font-size: 1.3rem; font-weight: 700; color: #fff; text-decoration: none; }
+    .nav { display: flex; gap: 10px; }
+    .pill { background: #131a26; border: 1px solid #243044; color: #e6edf3; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; text-decoration: none; }
+    .pill:hover { background: #1a2333; }
+    .hero { text-align: center; padding: 54px 0 40px; }
+    .tag { display: inline-block; background: #172554; color: #60a5fa; border: 1px solid #1d4ed8; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; }
+    h1 { font-size: 2.3rem; line-height: 1.2; margin-bottom: 16px; }
+    .hero p { max-width: 650px; margin: 0 auto 28px; color: #8b949e; font-size: 1.05rem; }
+    .btns { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn { padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 0.95rem; }
+    .btn-blue { background: #3b82f6; color: #fff; }
+    .btn-dark { background: #131a26; color: #e6edf3; border: 1px solid #243044; }
+    section { margin-top: 48px; }
+    h2 { font-size: 1.5rem; margin-bottom: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+    .card { background: #131a26; border: 1px solid #243044; border-radius: 12px; padding: 20px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #fff; }
+    .card p { color: #8b949e; font-size: 0.92rem; }
+    .donate { background: #131a26; border: 1px solid #2b3c56; border-radius: 14px; padding: 24px; }
+    .w-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #0b0f17; border: 1px solid #243044; padding: 12px 14px; border-radius: 8px; margin-top: 10px; flex-wrap: wrap; }
+    .w-name { font-size: 0.82rem; font-weight: 600; color: #93c5fd; display: block; }
+    .w-code { font-family: monospace; font-size: 0.86rem; word-break: break-all; }
+    .c-btn { background: #1a2333; border: 1px solid #243044; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    footer { margin-top: 50px; padding-top: 20px; border-top: 1px solid #243044; text-align: center; color: #8b949e; font-size: 0.88rem; }
     footer a { color: #60a5fa; text-decoration: none; }
-    .ru-only { display: none; }
-    body.lang-ru .en-only { display: none; }
-    body.lang-ru .ru-only { display: block; }
-    body.lang-ru span.ru-only { display: inline; }
-    body.lang-ru .grid.ru-only { display: grid; }
-    body.lang-ru .roadmap-list.ru-only { display: flex; }
+    .ru { display: none; }
+    body.is-ru .en { display: none; }
+    body.is-ru .ru { display: block; }
+    body.is-ru span.ru { display: inline; }
+    body.is-ru .grid.ru { display: grid; }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="wrap">
     <header>
       <a href="#" class="logo">🐦 m-kolibri</a>
-      <div class="nav-actions">
-        <a href="#donate" class="lang-btn"><span class="en-only">💖 Donate</span><span class="ru-only">💖 Донат</span></a>
-        <button type="button" class="lang-btn" id="langToggle">RU / EN</button>
+      <div class="nav">
+        <a href="#donate" class="pill"><span class="en">💖 Donate</span><span class="ru">💖 Донат</span></a>
+        <button type="button" class="pill" id="langBtn">RU / EN</button>
       </div>
     </header>
-    <main>
-      <div class="hero">
-        <div class="badge">LoRa • Meshtastic • Android • E2EE</div>
-        <h1>
-          <span class="en-only">Off-Grid Mesh Messenger with Deep Dictionary Compression</span>
-          <span class="ru-only">Децентрализованный LoRa-мессенджер с глубоким словарным сжатием</span>
-        </h1>
-        <p>
-          <span class="en-only">Send up to ~60–65 words in a single 200-byte LoRa packet without internet, cellular networks, or central servers. Works with off-the-shelf Meshtastic hardware over Bluetooth.</span>
-          <span class="ru-only">Передавайте до ~60–65 слов в одном 200-байтовом LoRa-пакете без интернета, сотовой связи и серверов. Работает со стандартными платами Meshtastic по Bluetooth без перепрошивки.</span>
-        </p>
-        <div class="cta-group">
-          <a href="#" class="btn btn-primary repo-link" target="_blank"><span class="en-only">View on GitHub</span><span class="ru-only">Открыть на GitHub</span></a>
-          <a href="#donate" class="btn btn-secondary"><span class="en-only">💖 Support Development</span><span class="ru-only">💖 Поддержать проект</span></a>
+
+    <div class="hero">
+      <div class="tag">LoRa • Meshtastic • Android • E2EE</div>
+      <h1>
+        <span class="en">Off-Grid Mesh Messenger with Deep Dictionary Compression</span>
+        <span class="ru">Децентрализованный LoRa-мессенджер с глубоким словарным сжатием</span>
+      </h1>
+      <p>
+        <span class="en">Send up to ~60–65 words in a single 200-byte LoRa packet without internet, cellular networks, or servers. Works with standard Meshtastic hardware over Bluetooth.</span>
+        <span class="ru">Передавайте до ~60–65 слов в одном 200-байтовом LoRa-пакете без интернета, сотовой связи и серверов. Работает со стандартными платами Meshtastic по Bluetooth.</span>
+      </p>
+      <div class="btns">
+        <a href="#" id="repoLink" class="btn btn-blue" target="_blank"><span class="en">View on GitHub</span><span class="ru">Открыть на GitHub</span></a>
+        <a href="#donate" class="btn btn-dark"><span class="en">💖 Support Development</span><span class="ru">💖 Поддержать проект</span></a>
+      </div>
+    </div>
+
+    <section>
+      <h2><span class="en">⚙ Key Features</span><span class="ru">⚙ Ключевые особенности</span></h2>
+      <div class="grid en">
+        <div class="card"><h3>📦 "Kolibri-code"</h3><p>3-byte word tokens (2B stem + 1B ending for RU; Base32/36 for EN) to fit ~65 words per LoRa frame.</p></div>
+        <div class="card"><h3>📡 Standard Hardware</h3><p>Connects via BLE to LilyGO T-Beam & Heltec V3 running official Meshtastic firmware (PortNum.PRIVATE_APP).</p></div>
+        <div class="card"><h3>🔐 Two-Stage E2EE</h3><p>Native AES-256-CTR in MVP v0.1, plus app-layer Curve25519 + ChaCha20 and SQLCipher in v0.2.</p></div>
+      </div>
+      <div class="grid ru">
+        <div class="card"><h3>📦 «Колибри-код»</h3><p>3-байтовые индексы слов (2Б основа + 1Б окончание для RU; Base32/36 для EN) — до ~65 слов в пакете LoRa.</p></div>
+        <div class="card"><h3>📡 Обычное железо</h3><p>Подключение по BLE к LilyGO T-Beam и Heltec V3 со стандартной прошивкой Meshtastic (PortNum.PRIVATE_APP).</p></div>
+        <div class="card"><h3>🔐 Шифрование E2EE</h3><p>Штатный AES-256-CTR в MVP v0.1, а также Curve25519 + ChaCha20 и SQLCipher в версии v0.2.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="en">🗺 Roadmap</span><span class="ru">🗺 Дорожная карта</span></h2>
+      <div class="card">
+        <p class="en"><strong>[✓] Phase 1:</strong> Dictionary modeling & Protobuf frame design<br><strong>[→] Phase 2:</strong> Hardware testbench (Heltec V3 / T-Beam) & BLE ↔ LoRa<br><strong>[ ] Phase 3:</strong> MVP v0.1 Kotlin app & APK release<br><strong>[ ] Phase 4:</strong> App-layer E2EE (Curve25519 + ChaCha20) & SQLCipher</p>
+        <p class="ru"><strong>[✓] Фаза 1:</strong> Математическая модель словарей и спецификация фреймов<br><strong>[→] Фаза 2:</strong> Тестовый стенд (Heltec V3 / T-Beam) и проверка BLE ↔ LoRa<br><strong>[ ] Фаза 3:</strong> MVP v0.1 на Kotlin и релиз APK<br><strong>[ ] Фаза 4:</strong> Сквозное шифрование E2EE (Curve25519 + ChaCha20) и SQLCipher</p>
+      </div>
+    </section>
+    <section id="donate">
+      <h2><span class="en">💖 Support the Project (Donationware)</span><span class="ru">💖 Поддержать проект (Donationware)</span></h2>
+      <div class="donate">
+        <p class="en">m-kolibri is free, open-source software (GNU GPLv3). Voluntary donations help fund LoRa test hardware and development:</p>
+        <p class="ru">m-kolibri — свободное ПО с открытым исходным кодом (GNU GPLv3). Пожертвования помогают закупать платы LoRa и развивать проект:</p>
+
+        <div class="w-row">
+          <div><span class="w-name">TON / USDT (TON Network)</span><span class="w-code" id="w1">UQB7hycIlavjtkMuRDamC9a1YspvH-JThGF1lzZS4WoucwPo</span></div>
+          <button type="button" class="c-btn" data-id="w1">Copy</button>
+        </div>
+
+        <div class="w-row">
+          <div><span class="w-name">USDT (TRC-20 / Tron)</span><span class="w-code" id="w2">TCdEFYTzX5ziqpY1dx7eCaHy9UwYsnL6Tu</span></div>
+          <button type="button" class="c-btn" data-id="w2">Copy</button>
+        </div>
+
+        <div class="w-row">
+          <div><span class="w-name">Ethereum / Arbitrum / Base / Polygon (ETH, USDC, USDT)</span><span class="w-code" id="w3">0xD3e7247c691Fdf40B905ef685c03cB2e069C1029</span></div>
+          <button type="button" class="c-btn" data-id="w3">Copy</button>
+        </div>
+
+        <div class="w-row">
+          <div><span class="w-name">Solana (SOL, USDC, USDT)</span><span class="w-code" id="w4">4vLmVA3emXa3LzVL8bMZsDnxqypq7ri38MEtaDbP1kLz</span></div>
+          <button type="button" class="c-btn" data-id="w4">Copy</button>
+        </div>
+
+        <div class="w-row">
+          <div><span class="w-name">Bitcoin (BTC)</span><span class="w-code" id="w5">bc1qqf0n64t66zfcglknns6ukurztjj559gkqvu9my</span></div>
+          <button type="button" class="c-btn" data-id="w5">Copy</button>
         </div>
       </div>
-      <section>
-        <h2><span class="en-only">⚙ Key Features</span><span class="ru-only">⚙ Ключевые особенности</span></h2>
-        <div class="grid en-only">
-          <div class="card"><h3>📦 "Kolibri-code" Compression</h3><p>Tokenizes text into fixed 3-byte indices (2 bytes for lemma + 1 byte for inflection in Russian; Base32/Base36 for English), overcoming LoRa payload limits.</p></div>
-          <div class="card"><h3>📡 Off-the-Shelf Hardware</h3><p>Connects via BLE to standard LilyGO T-Beam, Heltec V3, and other boards running official Meshtastic firmware via PortNum.PRIVATE_APP.</p></div>
-          <div class="card"><h3>🔐 Two-Stage Encryption</h3><p>Native AES-256-CTR channel encryption in MVP v0.1, followed by app-layer Curve25519 (ECDH) + ChaCha20 E2EE and SQLCipher storage in v0.2.</p></div>
-        </div>
-        <div class="grid ru-only">
-          <div class="card"><h3>📦 Сжатие «Колибри-код»</h3><p>Преобразует слова в фиксированные 3-байтовые индексы (2 байта основа + 1 байт окончание для русского; Base32/Base36 для английского), решая проблему лимита пакета LoRa.</p></div>
-          <div class="card"><h3>📡 Стандартные платы</h3><p>Подключается по Bluetooth (BLE) к LilyGO T-Beam, Heltec V3 и другим устройствам с официальной прошивкой Meshtastic через PortNum.PRIVATE_APP.</p></div>
-          <div class="card"><h3>🔐 Двухэтапное шифрование</h3><p>Штатный AES-256-CTR в MVP v0.1 и сквозное шифрование уровня приложения (Curve25519 + ChaCha20) с базой SQLCipher в релизе v0.2.</p></div>
-        </div>
-      </section>
-      <section>
-        <h2><span class="en-only">🗺 Development Roadmap</span><span class="ru-only">🗺 Дорожная карта</span></h2>
-        <div class="roadmap-list en-only">
-          <div class="roadmap-item"><span class="status-done">[✓]</span> <span><strong>Phase 1:</strong> Mathematical dictionary modeling, frame specification, and Protobuf design.</span></div>
-          <div class="roadmap-item"><span class="status-wip">[→]</span> <span><strong>Phase 2:</strong> Hardware testbench setup (Heltec V3 / LilyGO T-Beam) & BLE ↔ LoRa validation.</span></div>
-          <div class="roadmap-item"><span class="status-wip">[ ]</span> <span><strong>Phase 3 (MVP v0.1):</strong> Kotlin tokenization engine, chat UI, and first Android APK release.</span></div>
-          <div class="roadmap-item"><span class="status-wip">[ ]</span> <span><strong>Phase 4 (v0.2):</strong> App-layer E2EE (Curve25519 + ChaCha20), QR key exchange, and SQLCipher.</span></div>
-        </div>
-        <div class="roadmap-list ru-only">
-          <div class="roadmap-item"><span class="status-done">[✓]</span> <span><strong>Фаза 1:</strong> Математическое моделирование словарей, спецификация фреймов и дизайн Protobuf.</span></div>
-          <div class="roadmap-item"><span class="status-wip">[→]</span> <span><strong>Фаза 2:</strong> Тестовый стенд на железе (Heltec V3 / LilyGO T-Beam) и проверка транспорта BLE ↔ LoRa.</span></div>
-          <div class="roadmap-item"><span class="status-wip">[ ]</span> <span><strong>Фаза 3 (MVP v0.1):</strong> Движок сжатия на Kotlin, интерфейс чата и первый релиз APK.</span></div>
-          <div class="roadmap-item"><span class="status-wip">[ ]</span> <span><strong>Фаза 4 (v0.2):</strong> Сквозное шифрование E2EE (Curve25519 + ChaCha20), обмен ключами по QR и SQLCipher.</span></div>
-        </div>
-      </section>
-      <section id="donate">
-        <h2><span class="en-only">💖 Support the Project (Donationware)</span><span class="ru-only">💖 Поддержать проект (Donationware)</span></h2>
-        <div class="donate-box">
-          <p>
-            <span class="en-only">m-kolibri is free, open-source software (GNU GPLv3). Voluntary donations help fund LoRa test hardware, antennas, and ongoing development:</span>
-            <span class="ru-only">m-kolibri — свободное ПО с открытым исходным кодом (GNU GPLv3). Добровольные пожертвования помогают закупать тестовые платы LoRa, антенны и развивать проект:</span>
-          </p>
-          <div class="wallet-list">
+    </section>
+
+    <footer>
+      Licensed under <strong>GNU GPLv3</strong> • <a href="#" id="footRepo" target="_blank">GitHub Repository</a>
+    </footer>
+  </div>
+<script>
+  var repoUrl = "https://github.com";
+document.getElementById("repoLink").href = repoUrl;
+document.getElementById("footRepo").href = repoUrl;
+
+document.getElementById("langBtn").onclick = function() {
+  document.body.classList.toggle("is-ru");
+};
+
+var btns = document.querySelectorAll(".c-btn");
+for (var i = 0; i < btns.length; i++) {
+  btns[i].onclick = function() {
+    var btn = this;
+    var text = document.getElementById(btn.getAttribute("data-id")).innerText;
+    navigator.clipboard.writeText(text);
+    btn.innerText = "Copied ✓";
+    setTimeout(function() { btn.innerText = "Copy"; }, 2000);
+  };
+}
+</script>
+</body>
+</html>
