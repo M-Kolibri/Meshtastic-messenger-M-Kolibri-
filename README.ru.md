@@ -1,6 +1,9 @@
 **Language:** [English](README.md) | [Русский](README.ru.md)
 
 # 🐦 m-kolibri
+
+[![Поддержать проект](https://shields.io)](#-поддержать-проект-donationware)
+
 Децентрализованный Android-мессенджер с глубокой словарной компрессией («Колибри-код») и сквозным шифрованием (E2EE) для работы поверх радиосетей LoRa / Meshtastic без интернета и серверов.
 
 ## 🎯 О проекте
@@ -55,7 +58,20 @@
 
 ## 🤝 Участие в разработке (Contributing)
 Проект открыт для контрибьюторов (особенно в части добавления новых языковых матриц `.bin`). Перед отправкой Pull Request ознакомьтесь с соглашением `CLA.md`.
+
 ## 💖 Поддержать проект (Donationware)
-**m-kolibri** — бесплатное ПО с открытым исходным кодом, разрабатываемое независимо. Добровольные пожертвования помогают закупать оборудование для тестов и развивать проект:
-* **TON / USDT (сеть TON):** ``
+
+**m-kolibri** — свободное ПО с открытым исходным кодом, разрабатываемое независимо. Добровольные пожертвования помогают закупать тестовое оборудование (платы LoRa, антенны) и развивать проект:
+
+<details>
+<summary><b>Нажмите, чтобы показать криптокошельки (TON, USDT, SOL, BTC)</b></summary>
+<br>
+
+- **TON / USDT (сеть TON):** `UQB7hycIlavjtkMuRDamC9a1YspvH-JThGF1lzZS4WoucwPo` *(удобно для перевода из Telegram Wallet)*
+- **USDT (сеть TRC-20 / Tron):** `TCdEFYTzX5ziqpY1dx7eCaHy9UwYsnL6Tu`
+- **USDT / USDC (сети Polygon / Arbitrum / BSC / Ethereum):** `0xD3e7247c691Fdf40B905ef685c03cB2e069C1029`
+- **Solana (SOL / USDT / USDC):** `4vLmVA3emXa3LzVL8bMZsDnxqypq7ri38MEtaDbP1kLz`
+- **Bitcoin (BTC):** `bc1qqf0n64t66zfcglknns6ukurztjj559gkqvu9my`
+
+</details>
 
