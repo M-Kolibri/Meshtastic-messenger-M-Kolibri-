@@ -2,6 +2,8 @@
 
 # 🐦 m-kolibri
 
+[![Donate Crypto](https://shields.io)](#-support-the-project-donationware)
+
 A decentralized Android messenger featuring deep dictionary compression (**"Kolibri-code"**) designed to operate over **LoRa / Meshtastic** mesh networks without the internet, cellular infrastructure, or central servers.
 
 ## 🎯 About the Project
@@ -54,8 +56,21 @@ Contributions are welcome — especially in building and optimizing binary dicti
 Please note that before submitting a Pull Request, you must agree to the terms of our Contributor License Agreement (`CLA.md` / `CLA.ru.md`).
 
 ## 💖 Support the Project (Donationware)
-**m-kolibri** is free, open-source software developed independently. Voluntary donations help fund hardware testbeds and ongoing development:
-* **TON / USDT (TON Network):** 
+
+**m-kolibri** is free, open-source software developed independently. Voluntary donations help fund hardware testbeds (LoRa boards, antennas) and ongoing development:
+
+<details>
+<summary><b>Click to view Crypto Wallets (USDC, USDT, BTC, ETH, SOL, TON)</b></summary>
+<br>
+
+- **Bitcoin (BTC):** `bc1qqf0n64t66zfcglknns6ukurztjj559gkqvu9my`
+- **Ethereum / Arbitrum / Base / Polygon (ETH, USDC, USDT):** `0xD3e7247c691Fdf40B905ef685c03cB2e069C1029`
+- **Solana (SOL, USDC):** `4vLmVA3emXa3LzVL8bMZsDnxqypq7ri38MEtaDbP1kLz`
+- **TON / USDT (TON Network):** `UQB7hycIlavjtkMuRDamC9a1YspvH-JThGF1lzZS4WoucwPo`
+- **USDT (TRC-20 / Tron):** `TCdEFYTzX5ziqpY1dx7eCaHy9UwYsnL6Tu`
+
+</details>
+
 
 ## 📄 License
 The **m-kolibri** project (source code, binary dictionaries, and documentation) is distributed under the free **GNU General Public License v3.0 (GPLv3)** — see the [LICENSE](LICENSE) file for details.
