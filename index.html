@@ -5,69 +5,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>m-kolibri — Decentralized LoRa / Meshtastic Messenger</title>
   <style>
-    :root {
-      --bg: #0b0f17;
-      --surface: #131a26;
-      --surface-hover: #1a2333;
-      --border: #243044;
-      --text: #e6edf3;
-      --muted: #8b949e;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --green: #10b981;
-    }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background-color: #0b0f17;
+      color: #e6edf3;
       line-height: 1.6;
       padding-bottom: 60px;
     }
     .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--border); }
-    .logo { font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid #243044;
+      position: relative;
+      z-index: 10;
+    }
+    .logo { font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #e6edf3; }
     .nav-actions { display: flex; align-items: center; gap: 12px; }
-    .lang-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.85rem; transition: 0.2s; }
-    .lang-btn:hover { background: var(--surface-hover); }
+    .lang-btn {
+      background-color: #131a26;
+      border: 1px solid #243044;
+      color: #e6edf3;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+    .lang-btn:hover { background-color: #1a2333; }
     .hero { text-align: center; padding: 64px 0 48px; }
     .badge { display: inline-block; background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 18px; }
-    h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 18px; letter-spacing: -0.02em; }
-    .hero p { max-width: 680px; margin: 0 auto 32px; color: var(--muted); font-size: 1.12rem; }
+    h1 { font-size: 2.5rem; line-height: 1.2; margin-bottom: 18px; }
+    .hero p { max-width: 680px; margin: 0 auto 32px; color: #8b949e; font-size: 1.1rem; }
     .cta-group { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
-    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: 0.2s; font-size: 0.98rem; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { background: var(--surface-hover); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; font-size: 0.98rem; cursor: pointer; }
+    .btn-primary { background-color: #3b82f6; color: #ffffff; }
+    .btn-primary:hover { background-color: #2563eb; }
+    .btn-secondary { background-color: #131a26; color: #e6edf3; border: 1px solid #243044; }
+    .btn-secondary:hover { background-color: #1a2333; }
     section { margin-top: 56px; }
     h2 { font-size: 1.6rem; margin-bottom: 22px; display: flex; align-items: center; gap: 10px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
-    .card h3 { font-size: 1.1rem; margin-bottom: 10px; color: #fff; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card { background-color: #131a26; border: 1px solid #243044; border-radius: 14px; padding: 22px; }
+    .card h3 { font-size: 1.1rem; margin-bottom: 10px; color: #ffffff; }
+    .card p { color: #8b949e; font-size: 0.95rem; }
     .roadmap-list { display: flex; flex-direction: column; gap: 12px; }
-    .roadmap-item { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
-    .status-done { color: var(--green); font-weight: 700; }
+    .roadmap-item { background-color: #131a26; border: 1px solid #243044; border-radius: 12px; padding: 16px 20px; display: flex; align-items: center; gap: 14px; }
+    .status-done { color: #10b981; font-weight: 700; }
     .status-wip { color: #f59e0b; font-weight: 700; }
     .donate-box { background: linear-gradient(145deg, #131a26 0%, #162033 100%); border: 1px solid #2b3c56; border-radius: 16px; padding: 28px; }
-    .donate-box > p { color: var(--muted); margin-bottom: 22px; }
+    .donate-box > p { color: #8b949e; margin-bottom: 22px; }
     .wallet-list { display: flex; flex-direction: column; gap: 12px; }
-    .wallet-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--bg); border: 1px solid var(--border); padding: 12px 16px; border-radius: 10px; flex-wrap: wrap; }
+    .wallet-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background-color: #0b0f17; border: 1px solid #243044; padding: 12px 16px; border-radius: 10px; flex-wrap: wrap; }
     .wallet-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
     .wallet-label { font-size: 0.85rem; font-weight: 600; color: #93c5fd; }
-    .wallet-addr { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88rem; color: var(--text); word-break: break-all; }
-    .copy-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s; white-space: nowrap; }
-    .copy-btn:hover { background: var(--surface-hover); }
-    .copy-btn.copied { border-color: var(--green); color: var(--green); }
-    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.9rem; }
+    .wallet-addr { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 0.88rem; color: #e6edf3; word-break: break-all; }
+    .copy-btn { background-color: #131a26; border: 1px solid #243044; color: #e6edf3; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+    .copy-btn:hover { background-color: #1a2333; }
+    .copy-btn.copied { border-color: #10b981; color: #10b981; }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid #243044; text-align: center; color: #8b949e; font-size: 0.9rem; }
     footer a { color: #60a5fa; text-decoration: none; }
     footer a:hover { text-decoration: underline; }
-    [data-lang="ru"] { display: none; }
-    body.ru [data-lang="en"] { display: none; }
-    body.ru [data-lang="ru"] { display: initial; }
-    body.ru .grid[data-lang="ru"] { display: grid; }
-    body.ru .roadmap-list[data-lang="ru"] { display: flex; }
+    .ru-only { display: none; }
+    body.lang-ru .en-only { display: none; }
+    body.lang-ru .ru-only { display: block; }
+    body.lang-ru span.ru-only { display: inline; }
+    body.lang-ru .grid.ru-only { display: grid; }
+    body.lang-ru .roadmap-list.ru-only { display: flex; }
     @media (max-width: 600px) { h1 { font-size: 2rem; } .hero { padding: 42px 0 32px; } }
   </style>
 </head>
@@ -76,46 +87,46 @@
     <header>
       <a href="#" class="logo">🐦 m-kolibri</a>
       <div class="nav-actions">
-        <a href="#donate" class="lang-btn" style="text-decoration:none;">
-          <span data-lang="en">💖 Donate</span>
-          <span data-lang="ru">💖 Донат</span>
+        <a href="#donate" class="lang-btn">
+          <span class="en-only">💖 Donate</span>
+          <span class="ru-only">💖 Донат</span>
         </a>
-        <button class="lang-btn" id="langToggle" onclick="toggleLang()">RU / EN</button>
+        <button type="button" class="lang-btn" id="langToggle">RU / EN</button>
       </div>
     </header>
     <main>
       <div class="hero">
         <div class="badge">LoRa • Meshtastic • Android • E2EE</div>
         <h1>
-          <span data-lang="en">Off-Grid Mesh Messenger with Deep Dictionary Compression</span>
-          <span data-lang="ru">Децентрализованный LoRa-мессенджер с глубоким словарным сжатием</span>
+          <span class="en-only">Off-Grid Mesh Messenger with Deep Dictionary Compression</span>
+          <span class="ru-only">Децентрализованный LoRa-мессенджер с глубоким словарным сжатием</span>
         </h1>
         <p>
-          <span data-lang="en">Send up to ~60–65 words in a single 200-byte LoRa packet without internet, cellular networks, or central servers. Works with off-the-shelf Meshtastic hardware over Bluetooth.</span>
-          <span data-lang="ru">Передавайте до ~60–65 слов в одном 200-байтовом LoRa-пакете без интернета, сотовой связи и серверов. Работает со стандартными платами Meshtastic по Bluetooth без перепрошивки.</span>
+          <span class="en-only">Send up to ~60–65 words in a single 200-byte LoRa packet without internet, cellular networks, or central servers. Works with off-the-shelf Meshtastic hardware over Bluetooth.</span>
+          <span class="ru-only">Передавайте до ~60–65 слов в одном 200-байтовом LoRa-пакете без интернета, сотовой связи и серверов. Работает со стандартными платами Meshtastic по Bluetooth без перепрошивки.</span>
         </p>
         <div class="cta-group">
           <a href="https://github.com" class="btn btn-primary" target="_blank">
-            <span data-lang="en">View on GitHub</span>
-            <span data-lang="ru">Открыть на GitHub</span>
+            <span class="en-only">View on GitHub</span>
+            <span class="ru-only">Открыть на GitHub</span>
           </a>
           <a href="#donate" class="btn btn-secondary">
-            <span data-lang="en">💖 Support Development</span>
-            <span data-lang="ru">💖 Поддержать проект</span>
+            <span class="en-only">💖 Support Development</span>
+            <span class="ru-only">💖 Поддержать проект</span>
           </a>
         </div>
       </div>
       <section>
         <h2>
-          <span data-lang="en">⚙ Key Features</span>
-          <span data-lang="ru">⚙ Ключевые особенности</span>
+          <span class="en-only">⚙ Key Features</span>
+          <span class="ru-only">⚙ Ключевые особенности</span>
         </h2>
-        <div class="grid" data-lang="en">
+        <div class="grid en-only">
           <div class="card"><h3>📦 "Kolibri-code" Compression</h3><p>Tokenizes text into fixed 3-byte indices (2 bytes for lemma + 1 byte for inflection in Russian; Base32/Base36 for English), overcoming LoRa payload limits.</p></div>
           <div class="card"><h3>📡 Off-the-Shelf Hardware</h3><p>Connects via BLE to standard LilyGO T-Beam, Heltec V3, and other boards running official Meshtastic firmware via PortNum.PRIVATE_APP.</p></div>
           <div class="card"><h3>🔐 Two-Stage Encryption</h3><p>Native AES-256-CTR channel encryption in MVP v0.1, followed by app-layer Curve25519 (ECDH) + ChaCha20 E2EE and SQLCipher storage in v0.2.</p></div>
         </div>
-        <div class="grid" data-lang="ru">
+        <div class="grid ru-only">
           <div class="card"><h3>📦 Сжатие «Колибри-код»</h3><p>Преобразует слова в фиксированные 3-байтовые индексы (2 байта основа + 1 байт окончание для русского; Base32/Base36 для английского), решая проблему лимита пакета LoRa.</p></div>
           <div class="card"><h3>📡 Стандартные платы</h3><p>Подключается по Bluetooth (BLE) к LilyGO T-Beam, Heltec V3 и другим устройствам с официальной прошивкой Meshtastic через PortNum.PRIVATE_APP.</p></div>
           <div class="card"><h3>🔐 Двухэтапное шифрование</h3><p>Штатный AES-256-CTR в MVP v0.1 и сквозное шифрование уровня приложения (Curve25519 + ChaCha20) с базой SQLCipher в релизе v0.2.</p></div>
@@ -123,15 +134,16 @@
       </section>
       <section>
         <h2>
-          <span data-lang="en">🗺 Development Roadmap</span>
-          <span data-lang="ru">🗺 Дорожная карта</span>
+          <span class="en-only">🗺 Development Roadmap</span>
+          <span class="ru-only">🗺 Дорожная карта</span>
         </h2>
-        <div class="roadmap-list" data-lang="en">
+        <div class="roadmap-list en-only">
           <div class="roadmap-item"><span class="status-done">[✓]</span> <span><strong>Phase 1:</strong> Mathematical dictionary modeling, frame specification, and Protobuf design.</span></div>
           <div class="roadmap-item"><span class="status-wip">[→]</span> <span><strong>Phase 2:</strong> Hardware testbench setup (Heltec V3 / LilyGO T-Beam) & BLE ↔ LoRa validation.</span></div>
           <div class="roadmap-item"><span class="status-wip">[ ]</span> <span><strong>Phase 3 (MVP v0.1):</strong> Kotlin tokenization engine, chat UI, and first Android APK release.</span></div>
           <div class="roadmap-item"><span class="status-wip">[ ]</span> <span><strong>Phase 4 (v0.2):</strong> App-layer E2EE (Curve25519 + ChaCha20), QR key exchange, and SQLCipher.</span></div>
         </div>
-        <div class="roadmap-list" data-lang="ru">
+        <div class="roadmap-list ru-only">
           <div class="roadmap-item"><span class="status-done">[✓]</span> <span><strong>Фаза 1:</strong> Математическое моделирование словарей, спецификация фреймов и дизайн Protobuf.</span></div>
           <div class="roadmap-item"><span class="status-wip">[→]</span> <span><strong>Фаза 2:</strong> Тестовый стенд на железе (Heltec V3 / LilyGO T-Beam) и проверка транспорта BLE ↔ LoRa.</span></div>
+          <div class="roadmap-item"><span class="status-wip">[ ]</span> <span><strong>Фаза 3 (MVP v0.1):</strong> Движок сжатия на Kotlin, интерфейс чата и первый релиз APK.</span></div>
